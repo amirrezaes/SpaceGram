@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tgdrive"
 version = "1.0.0"
-description = "Self-hosted Telegram Drive server: unlimited cloud storage on Telegram with a browser UI, WebDAV and REST API"
+description = "SpaceGram: self-hosted unlimited cloud storage on Telegram with a browser UI, WebDAV and REST API"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }

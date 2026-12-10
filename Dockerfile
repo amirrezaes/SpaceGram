@@ -9,7 +9,7 @@ COPY tgdrive ./tgdrive
 RUN pip install .
 
 FROM python:3.13-slim-bookworm
-LABEL org.opencontainers.image.title="Telegram Drive Server" \
+LABEL org.opencontainers.image.title="SpaceGram" \
       org.opencontainers.image.description="Self-hosted Telegram-backed cloud drive with a browser UI, WebDAV and REST API"
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ffmpeg libarchive13 ca-certificates tini \

@@ -1,20 +1,20 @@
-# Telegram Drive Server
+# SpaceGram
 
-It turns your Telegram account into cloud storage with no size limit. You use it from a browser, mount it over WebDAV,
-or automate it through a REST API. Everything runs in one Docker container.
+A self-hosted, always-on server in Python that turns your Telegram account into cloud storage with no size limit.
+You use it from a browser, mount it over WebDAV, or automate it through a REST API. Everything runs in one Docker
+container.
 
-- **Storage model kept from the original.** Saved Messages and channels named `… [TD]` are folders, and every
-  document or photo message is a file. Folders you create here appear in the desktop app, and the reverse.
-- **Encryption works with the desktop app byte for byte.** The format is TDENC2 (XChaCha20-Poly1305 with
-  Argon2id/HKDF key slots), with TDVLT2 vaults and TDREC2 recovery bundles. The test suite checks the
-  implementation against the original project's cross-platform test vectors.
-- **There are no ads, no telemetry, no update checks and no supporter prompts.**
+- **Plain Telegram storage.** Saved Messages and channels named `… [TD]` are folders, and every document or photo
+  message is a file.
+- **Optional end-to-end encryption.** The format is TDENC2 (XChaCha20-Poly1305 with Argon2id/HKDF key slots), with
+  TDVLT2 vaults and TDREC2 recovery bundles. The test suite checks the implementation against fixed test vectors.
+- **There are no ads, no telemetry and no update checks.**
 
 ## Quick start
 
 ```bash
-mkdir tgdrive && cd tgdrive
-curl -O https://raw.githubusercontent.com/<you>/telegram-drive-server/main/docker-compose.yml   # or copy it from this repo
+git clone https://github.com/amirrezaes/SpaceGram.git && cd SpaceGram
+mkdir -p data sync && sudo chown 1000:1000 data sync
 docker compose up -d --build
 ```
 
@@ -99,10 +99,10 @@ by default. With nginx, add the usual `Upgrade`/`Connection` headers, set `proxy
   `tdrive_<random>.tdenc`.
 - Encrypted files decrypt on the fly for preview, range requests (video seeking) and ZIP downloads while the vault is
   unlocked. The vault auto-locks after a configurable idle time.
-- Recovery bundles (`.tdrec`) can be exported and imported, and are interchangeable with the desktop app.
+- Recovery bundles (`.tdrec`) can be exported and imported.
 
 ### Folder Sync
-Three-tree reconciliation (local, remote, last-synced) ported from the original engine:
+Three-tree reconciliation (local, remote, last-synced):
 - Upload-only (default), download-only or two-way.
 - Conflicts are **never** resolved automatically. You choose *keep server*, *keep Telegram* or *keep both*.
 - Deletions only propagate when you opt in, and a mass-deletion guard aborts any run that would delete more than half
@@ -133,15 +133,6 @@ curl -H "X-API-Key: tgd_…" -F file=@report.pdf -F folder_id=0 https://drive.ex
 ### Network
 Telegram traffic can go through SOCKS5, SOCKS4, HTTP or **MTProxy**. You can set upload and download speed limits and
 a weekly transfer quota.
-
-## What changed compared with the desktop app
-
-| | |
-|---|---|
-| **Kept** (ported from Rust) | Folder model and `[TD]` channel discovery, file operations (rename by caption, move, copy, delete), TDENC2/TDVLT2/TDREC2 crypto, transfer queue states, backoff and FLOOD_WAIT cooldowns, strict upload order, three-tree sync planner with all of its safety rules, playback resume, thumbnails, bandwidth limits and quota, proxy support, archive browsing, local REST API surface. |
-| **Improved** | Live MTProto update handlers instead of polling. Parallel part uploads (SaveBigFilePart). Resumable browser uploads. Persistent transfer queue that survives restarts. SQLite FTS search across all folders. Server-side HEIC conversion. |
-| **Added** | Multi-device browser UI with admin login, trash, public share links, WebDAV, multiple scoped API keys, upload from URL and from server disk, save to server, duplicate finder, activity log, MTProxy, Docker image with health check. |
-| **Removed** | Android, Android TV and the desktop shell (tray, autostart, window state, native dialogs). Auto-updater. Ads, supporter and donation prompts. Crash reporting and telemetry. On-device HLS transcoding (browsers stream MP4/WebM directly with range requests). UI localization (English only for now). Cross-device settings sync and offline packs. |
 
 ## Security notes
 
