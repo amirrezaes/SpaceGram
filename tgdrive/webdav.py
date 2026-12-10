@@ -442,7 +442,7 @@ def build_webdav_app(bridge: Bridge):
             super().__init__(wsgidav_app, config)
 
         def get_domain_realm(self, path_info, environ):
-            return "Telegram Drive"
+            return "SpaceGram"
 
         def require_authentication(self, realm, environ):
             return True
@@ -462,7 +462,7 @@ def build_webdav_app(bridge: Bridge):
         "property_manager": True,
         "verbose": 1,
         "logging": {"enable": False, "enable_loggers": []},
-        "dir_browser": {"enable": True, "response_trailer": "Telegram Drive WebDAV"},
+        "dir_browser": {"enable": True, "response_trailer": "SpaceGram WebDAV"},
         "hotfixes": {"re_encode_path_info": False},
     }
     return WsgiDAVApp(config)

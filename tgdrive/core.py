@@ -59,7 +59,7 @@ class Core:
         await self.transfers.start()
         self.sync.start()
         self._tasks += [asyncio.create_task(self._housekeeping()), asyncio.create_task(self.tg.start())]
-        log.info("Telegram Drive server started")
+        log.info("SpaceGram server started")
 
     async def stop(self) -> None:
         for t in self._tasks:

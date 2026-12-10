@@ -443,7 +443,7 @@ _zip_tickets: dict[str, tuple[float, list[tuple[int, int]], str]] = {}
 
 class ZipBody(BaseModel):
     items: list[FileRef] = Field(min_length=1, max_length=5000)
-    name: str = "Telegram Drive.zip"
+    name: str = "SpaceGram.zip"
 
 
 @api.post("/zip")
@@ -788,7 +788,7 @@ async def vault_change(body: VaultChange, request: Request):
 async def vault_export(body: VaultPass, request: Request):
     blob = await core_of(request).vault.export_recovery(body.passphrase)
     return Response(blob, media_type="application/octet-stream",
-                    headers={"Content-Disposition": content_disposition("telegram-drive-recovery.tdrec", False)})
+                    headers={"Content-Disposition": content_disposition("spacegram-recovery.tdrec", False)})
 
 
 @api.post("/vault/import")

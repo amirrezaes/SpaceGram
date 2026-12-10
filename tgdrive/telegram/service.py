@@ -32,7 +32,7 @@ log = logging.getLogger(__name__)
 
 SAVED = 0
 TD_MARKER = "[TD]"
-TD_ABOUT = "Telegram Drive Storage Folder\n[telegram-drive-folder]"
+TD_ABOUT = "SpaceGram Storage Folder\n[telegram-drive-folder]"
 TD_ABOUT_MARKER = "[telegram-drive-folder]"
 PHONE_RE = re.compile(r"^\+?[1-9]\d{6,14}$")
 STREAM_ALIGN = 512 * 1024
@@ -133,7 +133,7 @@ class TelegramService:
         p = await self.proxy_settings()
         kw: dict[str, Any] = {"connection_retries": 5, "retry_delay": 2, "auto_reconnect": True,
                               "flood_sleep_threshold": 60, "request_retries": 5,
-                              "device_model": "Telegram Drive Server", "system_version": "Docker",
+                              "device_model": "SpaceGram", "system_version": "Docker",
                               "app_version": "1.0"}
         if p.get("enabled") and p.get("host"):
             if p["type"] == "mtproxy":

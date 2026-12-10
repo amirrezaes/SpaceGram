@@ -50,7 +50,7 @@ class FolderBody(BaseModel):
 
 
 def create_rest_app(version: str) -> FastAPI:
-    app = FastAPI(title="Telegram Drive REST API", version=version, docs_url="/docs", redoc_url=None,
+    app = FastAPI(title="SpaceGram REST API", version=version, docs_url="/docs", redoc_url=None,
                   openapi_url="/openapi.json",
                   description="Programmatic access to files and folders. Send `X-API-Key` with every request.")
 

@@ -32,7 +32,7 @@ font-weight:600;text-decoration:none;cursor:pointer;font-size:15px}}input{{width
 background:transparent;color:inherit;font-size:15px;margin:12px 0}}.err{{color:#dc2626;font-size:13px}}
 .preview{{margin:18px 0;border-radius:12px;overflow:hidden;background:#000}}.preview img,.preview video{{display:block;width:100%;max-height:60vh;object-fit:contain}}
 audio{{width:100%;margin:16px 0}}.brand{{margin-top:22px;font-size:12px;color:var(--muted)}}
-</style></head><body><main class="card">{body}<div class="brand">Shared with Telegram Drive</div></main></body></html>"""
+</style></head><body><main class="card">{body}<div class="brand">Shared with SpaceGram</div></main></body></html>"""
 
 
 def _fmt(n: int) -> str:

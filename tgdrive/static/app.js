@@ -271,7 +271,7 @@ export function openMenu(e, items) { e.preventDefault(); e.stopPropagation(); st
 export const actions = {
   async download(files) {
     if (files.length === 1) { const a = document.createElement("a"); a.href = fileUrl(files[0], "?download=1"); a.click(); return; }
-    try { const r = await api("/api/zip", { method: "POST", body: { items: files.map(ref), name: "Telegram Drive.zip" } }); location.href = r.url; } catch (e) { fail(e); }
+    try { const r = await api("/api/zip", { method: "POST", body: { items: files.map(ref), name: "SpaceGram.zip" } }); location.href = r.url; } catch (e) { fail(e); }
   },
   async rename(f) {
     const name = await promptDialog("Rename", { value: f.name, label: "New name" });
@@ -627,7 +627,7 @@ const Sidebar = {
   },
   setup() { return { store, fmtBytes, go }; },
   template: `<aside :class="['sidebar', {open: store.sidebarOpen}]">
-    <div class="brand"><div class="brand-mark"><Icon name="send"/></div>Telegram Drive</div>
+    <div class="brand"><div class="brand-mark"><Icon name="send"/></div>SpaceGram</div>
     <div class="sidebar-scroll">
       <button class="btn primary block upload-cta" @click="$emit('upload', $event)"><Icon name="upload"/>Upload</button>
       <div :class="['nav-item', {active: active('folder', 0), drop: dropTarget === 0}]" @click="go('/folder/0')" @contextmenu="saved && folderMenu($event, saved)" @dragover="saved && over($event, saved)" @dragleave="dropTarget = null" @drop="saved && drop($event, saved)">
@@ -674,7 +674,7 @@ const Shell = {
     title() {
       const r = this.r;
       return { folder: folderName(r.id ?? 0), all: "All files", recent: "Recent", favorites: "Favorites", media: "Videos", shares: "Shared links", trash: "Trash",
-        sync: "Folder Sync", storage: "Storage", settings: "Settings", search: `Search: “${r.query.q || ""}”` }[r.name] || "Telegram Drive";
+        sync: "Folder Sync", storage: "Storage", settings: "Settings", search: `Search: “${r.query.q || ""}”` }[r.name] || "SpaceGram";
     },
     page() { return { sync: "SyncPage", storage: "StoragePage", settings: "SettingsPage", shares: "SharesPage", trash: "TrashPage" }[this.r.name] || "DriveView"; },
     currentFolder() { return this.r.name === "folder" ? (this.r.id ?? 0) : 0; },

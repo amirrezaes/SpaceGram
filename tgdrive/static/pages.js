@@ -18,7 +18,7 @@ export const AuthScreen = {
     },
   },
   template: `<div class="auth-wrap"><form class="auth-card" @submit.prevent="submit">
-    <div class="brand"><div class="brand-mark"><Icon name="send"/></div>Telegram Drive</div>
+    <div class="brand"><div class="brand-mark"><Icon name="send"/></div>SpaceGram</div>
     <template v-if="mode === 'setup'"><h1>Welcome</h1><p class="lead">Create the administrator password that protects this server's web interface.</p></template>
     <template v-else><h1>Sign in</h1><p class="lead">Enter the administrator password for this server.</p></template>
     <div class="col gap-16">
@@ -57,7 +57,7 @@ export const TelegramSetup = {
     async signOutAdmin() { await api("/api/session/logout", { method: "POST" }); location.reload(); },
   },
   template: `<div class="auth-wrap"><div class="auth-card">
-    <div class="brand"><div class="brand-mark"><Icon name="send"/></div>Telegram Drive</div>
+    <div class="brand"><div class="brand-mark"><Icon name="send"/></div>SpaceGram</div>
     <div class="steps"><span v-for="i in 4" :key="i" :class="{on: i <= step}"></span></div>
 
     <form v-if="t.status === 'no_credentials'" class="col gap-16" @submit.prevent="creds">
@@ -365,7 +365,7 @@ export const SettingsPage = {
     },
     async vaultExport() {
       try { const r = await api("/api/vault/export", { method: "POST", body: { passphrase: this.vaultForm.exportPass }, raw: true });
-        const url = URL.createObjectURL(await r.blob()); const a = document.createElement("a"); a.href = url; a.download = "telegram-drive-recovery.tdrec"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+        const url = URL.createObjectURL(await r.blob()); const a = document.createElement("a"); a.href = url; a.download = "spacegram-recovery.tdrec"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 5000);
         this.vaultForm.exportPass = ""; toast("Recovery bundle downloaded — store it somewhere safe", "success"); } catch (e) { fail(e); }
     },
     async vaultImport() {
@@ -425,7 +425,7 @@ export const SettingsPage = {
     </template>
 
     <template v-else-if="tab === 'encryption'">
-      <div class="card"><div class="row"><div class="grow"><h2>Vault</h2><p class="desc" style="margin:0">Client-side encryption compatible with Telegram Drive's TDENC2 format (XChaCha20-Poly1305, Argon2id). Telegram only ever sees ciphertext.</p></div>
+      <div class="card"><div class="row"><div class="grow"><h2>Vault</h2><p class="desc" style="margin:0">Client-side encryption using the TDENC2 format (XChaCha20-Poly1305, Argon2id). Telegram only ever sees ciphertext.</p></div>
         <span v-if="vault.exists" :class="['badge', vault.unlocked ? 'green' : 'amber']"><Icon :name="vault.unlocked ? 'unlock' : 'lock'" size="sm"/>{{ vault.unlocked ? 'Unlocked' : 'Locked' }}</span></div>
         <form v-if="!vault.exists" class="col gap-16 mt-16" @submit.prevent="vaultCreate"><div class="callout warn"><Icon name="alert"/><span>If you lose the vault passphrase <b>and</b> the recovery bundle, encrypted files cannot be recovered by anyone.</span></div>
           <div class="row gap-16"><label class="field grow">Passphrase<input class="input" type="password" v-model="vaultForm.pass" autocomplete="new-password"></label><label class="field grow">Confirm<input class="input" type="password" v-model="vaultForm.confirm" autocomplete="new-password"></label></div>
@@ -435,9 +435,9 @@ export const SettingsPage = {
             <label class="field" style="flex-direction:row;align-items:center;margin-left:auto;gap:8px">Auto-lock after<select class="input" style="width:auto" :value="prefs.auto_lock_minutes" @change="savePrefs({auto_lock_minutes: Number($event.target.value)})"><option :value="0">Never</option><option :value="5">5 minutes</option><option :value="30">30 minutes</option><option :value="120">2 hours</option><option :value="1440">1 day</option></select></label></div></div></div>
       <template v-if="vault.exists">
         <form class="card" @submit.prevent="vaultChange"><h2>Change passphrase</h2><p class="desc">Existing files stay readable; only the vault file is re-encrypted.</p><div class="row gap-16"><label class="field grow">Current<input class="input" type="password" v-model="vaultForm.current"></label><label class="field grow">New (8+ characters)<input class="input" type="password" v-model="vaultForm.next" autocomplete="new-password"></label></div><button class="btn mt-16" :disabled="!vaultForm.current || vaultForm.next.length < 8">Change passphrase</button></form>
-        <form class="card" @submit.prevent="vaultExport"><h2>Recovery bundle</h2><p class="desc">Download a TDREC2 bundle protected by a separate recovery passphrase. It also works with the Telegram Drive desktop app.</p><div class="row gap-16" style="align-items:flex-end"><label class="field grow">Recovery passphrase<input class="input" type="password" v-model="vaultForm.exportPass" autocomplete="new-password"></label><button class="btn" :disabled="vaultForm.exportPass.length < 8"><Icon name="download" size="sm"/>Download</button></div></form>
+        <form class="card" @submit.prevent="vaultExport"><h2>Recovery bundle</h2><p class="desc">Download a TDREC2 bundle protected by a separate recovery passphrase.</p><div class="row gap-16" style="align-items:flex-end"><label class="field grow">Recovery passphrase<input class="input" type="password" v-model="vaultForm.exportPass" autocomplete="new-password"></label><button class="btn" :disabled="vaultForm.exportPass.length < 8"><Icon name="download" size="sm"/>Download</button></div></form>
       </template>
-      <form class="card" @submit.prevent="vaultImport"><h2>Restore from recovery bundle</h2><p class="desc">Import a .tdrec bundle (from this server or the desktop app). {{ vault.exists ? 'The current vault is archived first.' : '' }}</p>
+      <form class="card" @submit.prevent="vaultImport"><h2>Restore from recovery bundle</h2><p class="desc">Import a .tdrec recovery bundle. {{ vault.exists ? 'The current vault is archived first.' : '' }}</p>
         <div class="col gap-16"><input type="file" accept=".tdrec" @change="vaultForm.recFile = $event.target.files[0]"><div class="row gap-16"><label class="field grow">Recovery passphrase<input class="input" type="password" v-model="vaultForm.recPass"></label><label class="field grow">New vault passphrase<input class="input" type="password" v-model="vaultForm.recNew" autocomplete="new-password"></label></div>
           <div><button class="btn" :disabled="!vaultForm.recFile || !vaultForm.recPass || vaultForm.recNew.length < 8">Restore</button></div></div></form>
     </template>
