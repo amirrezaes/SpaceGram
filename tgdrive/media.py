@@ -84,7 +84,7 @@ def file_record(folder_id: int, msg: types.Message) -> dict | None:
         if not doc_name:
             ext = mimetypes.guess_extension(mime or "") or ""
             doc_name = f"{'Video' if is_video else 'Audio' if is_audio else 'File'}-{msg.id}{ext}"
-        # Desktop semantics: the caption (first line) is the display name when present.
+        # The caption (first line) is the display name when present.
         name = doc_name if encrypted or not caption else caption.splitlines()[0][:255]
         if encrypted:
             name, mime = "Protected file", "application/octet-stream"
@@ -116,7 +116,7 @@ def file_record(folder_id: int, msg: types.Message) -> dict | None:
 
 
 def pick_thumb(msg: types.Message):
-    """Choose the Telegram thumbnail closest to ~60 KB (desktop heuristic)."""
+    """Choose the Telegram thumbnail closest to ~60 KB."""
     thumbs = []
     if msg.photo:
         thumbs = msg.photo.sizes

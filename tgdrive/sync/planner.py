@@ -1,7 +1,6 @@
 """Three-tree sync planner (Local, Remote, Synced) — pure functions, no I/O.
 
-Ported from the desktop engine's decision table. The Synced tree is the safety
-anchor: a path changed on both sides becomes a conflict, never an overwrite.
+The Synced tree is the safety anchor: a path changed on both sides becomes a conflict, never an overwrite.
 """
 
 from __future__ import annotations

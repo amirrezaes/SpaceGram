@@ -1,4 +1,4 @@
-"""TDENC2 envelope format (byte-compatible with Telegram Drive desktop 3.9.8+).
+"""TDENC2 envelope format.
 
 Layout (all integers little-endian):
 
@@ -6,8 +6,8 @@ Layout (all integers little-endian):
     records = content records (chunk plaintext + 16-byte tag) ...
     final   = 52-byte plaintext + 16-byte tag
 
-Cipher suite 1 is XChaCha20-Poly1305 (libsodium via PyNaCl). See
-``Docs/TDENC2_FORMAT.md`` in the original repository for the frozen spec.
+Cipher suite 1 is XChaCha20-Poly1305 (libsodium via PyNaCl). The format is frozen:
+tests/vectors pins it byte for byte.
 """
 
 from __future__ import annotations

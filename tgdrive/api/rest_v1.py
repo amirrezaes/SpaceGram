@@ -1,4 +1,4 @@
-"""REST API v1 — route-compatible with the Telegram Drive desktop REST API.
+"""REST API v1.
 
 Authentication: ``X-API-Key`` header (keys created in Settings → API). Keys with
 ``read`` scope may only use GET routes. OpenAPI: /api/v1/openapi.json, docs: /api/v1/docs.

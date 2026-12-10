@@ -1,6 +1,6 @@
 """Telegram connection, authentication and low-level operations (Telethon).
 
-Model (compatible with Telegram Drive desktop):
+Storage model:
   * Folder id 0 is Saved Messages; every other folder is a broadcast channel whose
     title contains ``[TD]`` (or whose about text has ``[telegram-drive-folder]``,
     or which the user adopted explicitly).
@@ -356,7 +356,7 @@ class TelegramService:
 
     # ------------------------------------------------------------------ folders
     async def scan_folders(self) -> list[dict]:
-        """Discover Telegram Drive channels among dialogs; returns raw folder dicts."""
+        """Discover drive folder channels among dialogs; returns raw folder dicts."""
         client = self.require()
         known = {r["id"] for r in await self.db.fetchall("SELECT id FROM folders WHERE id != 0")}
         found: list[dict] = []

@@ -1,6 +1,6 @@
 """File inventory: an SQLite/FTS5 index of every folder, kept fresh by Telegram updates.
 
-Unlike the desktop app (which polls), an always-on service receives MTProto updates,
+As an always-on service it receives MTProto updates instead of polling,
 so new/edited/deleted messages are reflected immediately. Periodic incremental
 catch-up and full audits repair anything missed while offline.
 """

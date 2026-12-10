@@ -1,7 +1,7 @@
 """Persistent vault (TDVLT2) and recovery bundles (TDREC2).
 
-Byte-compatible with Telegram Drive desktop: a vault exported from the desktop
-app as a recovery bundle can be imported here and opens the same envelopes.
+A vault exported as a recovery bundle can be imported on another server and opens
+the same envelopes.
 """
 
 from __future__ import annotations

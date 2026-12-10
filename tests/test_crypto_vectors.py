@@ -1,8 +1,4 @@
-"""Byte-for-byte compatibility with the desktop app's frozen TDENC2 vectors.
-
-Vectors live in the original repository at
-``app/src-tauri/test-support/crypto-vectors``; copies are kept in tests/vectors.
-"""
+"""Byte-for-byte checks against the frozen TDENC2/TDVLT2/TDREC2 vectors in tests/vectors."""
 
 import hashlib
 import json
