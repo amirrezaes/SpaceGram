@@ -1,6 +1,5 @@
 # Telegram Drive Server
 
-A self-hosted, always-on rewrite of [Telegram Drive](https://github.com/caamer20/Telegram-Drive) in Python.
 It turns your Telegram account into cloud storage with no size limit. You use it from a browser, mount it over WebDAV,
 or automate it through a REST API. Everything runs in one Docker container.
 
