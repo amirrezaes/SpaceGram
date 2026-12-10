@@ -1,0 +1,23 @@
+services:
+  tgdrive:
+    build: .
+    image: tgdrive:latest
+    container_name: tgdrive
+    restart: unless-stopped
+    ports:
+      - "8080:8080"           # put a TLS reverse proxy in front for anything beyond your LAN
+    environment:
+      # Telegram API credentials from https://my.telegram.org (can also be entered in the web UI)
+      TGDRIVE_API_ID: ""
+      TGDRIVE_API_HASH: ""
+      # Optional: manage the admin password from the environment instead of the first-run screen
+      # TGDRIVE_ADMIN_PASSWORD: "change-me"
+      # Public base URL used in share links and the WebDAV/API hints
+      # TGDRIVE_PUBLIC_URL: "https://drive.example.com"
+      # Behind HTTPS: mark cookies Secure and trust X-Forwarded-* from the proxy
+      # TGDRIVE_SECURE_COOKIES: "true"
+      # TGDRIVE_TRUST_PROXY_HEADERS: "true"
+      TZ: "UTC"
+    volumes:
+      - ./data:/data          # database, Telegram session, vault, caches — back this up
+      - ./sync:/sync          # folders for Folder Sync, "Import from server" and "Save to server"
